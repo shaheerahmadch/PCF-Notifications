@@ -1,0 +1,115 @@
+.notification-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 350px;
+}
+
+.notificationsDiv {
+    position: absolute;
+    right: 0;
+}
+
+.notification {
+    /* border: 1px solid #ddd; */
+    margin: 10px;
+    z-index: 99999;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    background-color: transparent;
+    backdrop-filter: blur(10px);
+    margin-bottom: 15px;
+    transform: translateX(100%);
+    transition: transform 0.5s ease-out, opacity 0.5s ease-out;
+    display: flex;
+    align-items: center;
+    opacity: 0;
+    overflow: hidden;
+}
+
+.notification.hidden {
+    opacity: 0;
+    transform: translateX(100%);
+}
+
+.notification:not(.hidden) {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.innernoti {
+    padding: 15px;
+    background-color: #fafafa;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    border-radius: 10px;
+    padding-bottom: 25px;
+
+}
+
+.notification-icon {
+    width: 50px;
+    height: 50px;
+    margin-right: 15px;
+    /* border-radius: 50%; */
+    /* object-fit: cover; */
+    mix-blend-mode: multiply
+}
+
+.text-content {
+    flex-grow: 1;
+}
+
+.notification-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.notification-body {
+    text-align: left;
+    color: #333;
+    color:inherit;
+}
+
+.notification-title {
+    font-weight: bold;
+    font-size: 1.1rem;
+    color: #333;
+    color: inherit;
+}
+
+.close-btn {
+    cursor: pointer;
+    border: none;
+    background-color: transparent;
+    font-size: 2.2rem;
+    color: #888;
+    transition: color 0.3s;
+}
+
+.close-btn:hover {
+    color: #333;
+}
+
+.progress-bar {
+    height: 4px; /* Adjust as needed */
+    background-color: #0078d4; /* Example color */
+    width: 100%;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    transition: width 1s linear; /* Adjust transition duration */
+}
+.notification:hover .progress-bar {
+    display: none;
+}
+
+.notification:hover .progress-bar {
+    /* animation-play-state: paused; */
+}
